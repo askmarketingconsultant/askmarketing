@@ -65,15 +65,8 @@
     .hero-blob { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
     .blob-1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(184,245,58,0.12) 0%, transparent 70%); top: -100px; right: -100px; }
     .blob-2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(56,232,212,0.08) 0%, transparent 70%); bottom: 0; left: 10%; }
-    .hero-inner { max-width: 1100px; width: 100%; margin: 0 auto; position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .hero-inner { max-width: 1100px; width: 100%; margin: 0 auto; position: relative; z-index: 1; }
     .hero-content { display: flex; flex-direction: column; }
-    .hero-image-wrap { position: relative; border-radius: var(--radius-lg); overflow: hidden; height: 460px; }
-    .hero-image-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.8) saturate(1.1); }
-    .hero-image-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(8,11,15,0.5) 0%, rgba(184,245,58,0.06) 100%); border-radius: var(--radius-lg); border: 1px solid rgba(184,245,58,0.15); }
-    .hero-image-badge { position: absolute; bottom: 1.5rem; left: 1.5rem; background: rgba(8,11,15,0.88); border: 1px solid rgba(184,245,58,0.3); backdrop-filter: blur(12px); border-radius: 12px; padding: 0.8rem 1.1rem; display: flex; align-items: center; gap: 0.75rem; }
-    .hero-image-badge-dot { width: 8px; height: 8px; background: var(--lime); border-radius: 50%; animation: pulse 2s infinite; flex-shrink: 0; }
-    .hero-image-badge-text { font-size: 0.78rem; color: var(--text); font-weight: 500; line-height: 1.3; }
-    .hero-image-badge-text strong { color: var(--lime); display: block; font-family: 'Syne', sans-serif; font-size: 0.88rem; }
     .hero-tag { display: inline-flex; align-items: center; gap: 0.6rem; border: 1px solid rgba(184,245,58,0.25); background: rgba(184,245,58,0.06); color: var(--lime); padding: 0.35rem 1rem; border-radius: 50px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.2rem; }
     .hero-tag-dot { width: 6px; height: 6px; background: var(--lime); border-radius: 50%; animation: pulse 2s infinite; }
     @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
@@ -158,29 +151,39 @@
     .ai-platform-desc { font-size: 0.78rem; color: var(--muted); }
     .ai-platform-status { margin-left: auto; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--cyan); background: var(--cyan-dim); padding: 0.2rem 0.5rem; border-radius: 4px; white-space: nowrap; }
 
-    /* CASE STUDY IMAGE */
-    .case-img-wrap { width: 100%; height: 175px; overflow: hidden; border-radius: var(--radius-lg) var(--radius-lg) 0 0; position: relative; }
-    .case-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.75) saturate(1.1); transition: transform 0.4s ease; }
-    .case-card:hover .case-img-wrap img { transform: scale(1.04); }
-    .case-img-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(8,11,15,0.55) 100%); }
-
     /* PORTFOLIO */
     #portfolio { background: var(--bg2); }
     .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; align-items: start; }
     .case-card { border: 1px solid var(--border); border-radius: var(--radius-lg); display: flex; flex-direction: column; transition: border-color 0.25s, transform 0.25s; }
     .case-card:hover { border-color: rgba(184,245,58,0.3); transform: translateY(-4px); }
-    .case-top { padding: 1.4rem 1.5rem 1.5rem; display: flex; flex-direction: column; justify-content: flex-start; gap: 0.6rem; overflow: hidden; }
+    .case-top {
+      padding: 1.6rem 1.5rem 1.6rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-rows: auto auto;
+      column-gap: 1rem;
+      row-gap: 0.5rem;
+      align-items: start;
+      overflow: hidden;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      min-height: 120px;
+    }
     .case-top-1 { background: #0d2818; }
     .case-top-2 { background: #0d1f2e; }
     .case-top-3 { background: #1f0d0a; }
-    .case-metric-badge { position: static; align-self: flex-start; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15); backdrop-filter: blur(8px); border-radius: 10px; padding: 0.6rem 0.9rem; text-align: center; }
-    .metric-val { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.5rem; letter-spacing: -0.03em; display: block; line-height: 1; }
+    .case-metric-badge {
+      grid-column: 2; grid-row: 1 / 3; align-self: start;
+      background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px); border-radius: 10px;
+      padding: 0.6rem 0.9rem; text-align: center; white-space: nowrap;
+    }
+    .metric-val { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.35rem; letter-spacing: -0.03em; display: block; line-height: 1; }
     .mv-lime   { color: var(--lime); }
     .mv-cyan   { color: var(--cyan); }
     .mv-orange { color: var(--orange); }
-    .metric-lbl { font-size: 0.62rem; color: rgba(255,255,255,0.6); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
-    .case-client-tag { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 0; }
-    .case-headline { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem; color: white; line-height: 1.3; padding-right: 0; }
+    .metric-lbl { font-size: 0.58rem; color: rgba(255,255,255,0.6); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.3rem; display: block; }
+    .case-client-tag { grid-column: 1; grid-row: 1; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+    .case-headline { grid-column: 1; grid-row: 2; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem; color: white; line-height: 1.3; }
     .case-body { padding: 1.8rem; background: var(--bg2); border-radius: 0 0 var(--radius-lg) var(--radius-lg); flex: 1; display: flex; flex-direction: column; gap: 1.2rem; }
     .case-section { display: flex; flex-direction: column; }
     .case-section-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; display: block; }
@@ -315,18 +318,6 @@
         </div>
       </div>
     </div>
-    <div class="hero-image-wrap">
-      <img src="https://c8.alamy.com/comp/2BKWMHB/business-people-walking-in-city-2BKWMHB.jpg" alt="Local businesses and customers on a busy city street" loading="eager" />
-      <div class="hero-image-overlay"></div>
-      <div class="hero-image-badge">
-        <span class="hero-image-badge-dot"></span>
-        <div class="hero-image-badge-text">
-          <strong>Local Businesses Found</strong>
-          Helping customers discover you first
-        </div>
-      </div>
-    </div>
-  </div>
 </section>
 
 <!-- TICKER -->
@@ -498,10 +489,6 @@
       <!-- ADD CASE STUDY HERE (1 of 3) -->
       <!-- Replace: case-client-tag text, case-headline text, metric-val, metric-lbl, challenge paragraph, result paragraph -->
       <div class="case-card reveal reveal-d1">
-        <div class="case-img-wrap">
-          <img src="https://c8.alamy.com/comp/DFWYDC/customers-enjoying-meals-in-busy-restaurant-DFWYDC.jpg" alt="Busy restaurant with customers dining" loading="lazy" />
-          <div class="case-img-overlay"></div>
-        </div>
         <div class="case-top case-top-1">
           <div class="case-metric-badge">
             <span class="metric-val mv-lime">+312%</span>
@@ -528,10 +515,6 @@
 
       <!-- ADD CASE STUDY HERE (2 of 3) -->
       <div class="case-card reveal reveal-d2">
-        <div class="case-img-wrap">
-          <img src="https://thumbs.dreamstime.com/b/professional-plumber-31414437.jpg" alt="Professional tradesman home services" loading="lazy" />
-          <div class="case-img-overlay"></div>
-        </div>
         <div class="case-top case-top-2">
           <div class="case-metric-badge">
             <span class="metric-val mv-cyan">+78%</span>
@@ -558,10 +541,6 @@
 
       <!-- ADD CASE STUDY HERE (3 of 3) -->
       <div class="case-card reveal reveal-d3">
-        <div class="case-img-wrap">
-          <img src="https://images.squarespace-cdn.com/content/v1/5c9e9a4596e76f6e882e5c1e/1614895678340-0G4JDWLGFYVHQVF0RFUA/small-boutique-storefront-black-trim.jpg" alt="Small retail boutique storefront" loading="lazy" />
-          <div class="case-img-overlay"></div>
-        </div>
         <div class="case-top case-top-3">
           <div class="case-metric-badge">
             <span class="metric-val mv-orange">4.8&#9733;</span>
@@ -599,7 +578,7 @@
     <h2 class="cta-title">Ready to be<br>impossible to<br><span class="hl">miss?</span></h2>
     <p class="cta-sub">Whether you're invisible on Google Maps, losing ground to competitors, or simply not showing up where your customers are searching &#8212; we know how to fix it. Let's talk.</p>
     <div class="cta-actions">
-      <a href="mailto:askmarketingconsultant@gmail.com" class="btn-lime-lg">Get in Touch &#8594;</a>
+      <a href="mailto:hello@askagency.co" class="btn-lime-lg">Get in Touch &#8594;</a>
     </div>
     <p class="cta-note">Drop us a message and we'll get back to you within 24 hours.</p>
   </div>
@@ -612,7 +591,7 @@
   <div class="footer-copy">&#169; 2025 ASK Agency. All rights reserved.</div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 (function() {
   // Mark body as JS-ready so reveal CSS kicks in
   document.body.classList.add('js-ready');
@@ -673,7 +652,4 @@
       entries.forEach(function(entry) {
         if (entry.isIntersecting) {
           var el     = entry.target;
-          var target = parseInt(el.getAttribute('data-target'), 10);
-          var suffix = el.getAttribute('data-suffix');
-          animateCounter(el, target, suffix);
-          co.unob
+          var target = p
